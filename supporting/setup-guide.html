@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ABK Technical Assessment — Setup Guide</title>
+  <style>
+    @page {
+      margin: 2cm;
+      size: A4;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Calibri, Arial, sans-serif;
+      color: #1a1a1a;
+      line-height: 1.7;
+      padding: 40px 60px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px solid #0055a5;
+      padding-bottom: 20px;
+      margin-bottom: 40px;
+    }
+
+    .header img {
+      height: 50px;
+    }
+
+    .header-text {
+      text-align: right;
+    }
+
+    .header-text h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #0055a5;
+    }
+
+    .header-text p {
+      font-size: 12px;
+      color: #666;
+      margin-top: 2px;
+    }
+
+    .prereq {
+      background: #fff8e6;
+      border-left: 4px solid #e6a800;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .prereq p {
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .prereq strong {
+      color: #996600;
+    }
+
+    .step {
+      margin-bottom: 28px;
+    }
+
+    .step-number {
+      display: inline-block;
+      background: #0055a5;
+      color: white;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 28px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-right: 10px;
+    }
+
+    .step-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1a1a1a;
+      display: inline;
+    }
+
+    .step-desc {
+      font-size: 14px;
+      color: #444;
+      margin-top: 8px;
+      margin-left: 38px;
+    }
+
+    .cmd {
+      background: #1e1e1e;
+      color: #d4d4d4;
+      padding: 14px 18px;
+      border-radius: 6px;
+      margin: 10px 0 6px 38px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 13.5px;
+      overflow-x: auto;
+    }
+
+    .cmd .comment {
+      color: #6a9955;
+    }
+
+    .cmd .prompt {
+      color: #569cd6;
+    }
+
+    .success {
+      background: #f0faf0;
+      border-left: 4px solid #2ea043;
+      padding: 12px 18px;
+      margin: 10px 0 0 38px;
+      border-radius: 0 6px 6px 0;
+      font-size: 13px;
+      color: #1a7f37;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #e0e0e0;
+      margin: 32px 0;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0055a5;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 16px;
+    }
+
+    .folder-tree {
+      background: #f8f8f8;
+      border: 1px solid #e0e0e0;
+      padding: 16px 20px;
+      border-radius: 6px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 13px;
+      line-height: 1.8;
+      color: #333;
+      margin-bottom: 16px;
+    }
+
+    .folder-tree .highlight {
+      color: #0055a5;
+      font-weight: 700;
+    }
+
+    .note {
+      background: #f5f8fc;
+      border-left: 4px solid #0055a5;
+      padding: 14px 18px;
+      margin: 16px 0;
+      border-radius: 0 6px 6px 0;
+      font-size: 13.5px;
+      color: #333;
+    }
+
+    .footer {
+      margin-top: 50px;
+      padding-top: 16px;
+      border-top: 1px solid #e0e0e0;
+      font-size: 11px;
+      color: #999;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <img src="abk-logo.png" alt="ABK Logo">
+    <div class="header-text">
+      <h1>Setup Guide</h1>
+      <p>Get your environment running before you start</p>
+    </div>
+  </div>
+
+  <div class="prereq">
+    <p><strong>You'll need:</strong></p>
+    <p>Node.js (version 18 or higher) and a code editor (VS Code recommended)</p>
+  </div>
+
+  <div class="section-title">Project Structure</div>
+
+  <div class="folder-tree">
+    starter/<br>
+    ├── backend/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="highlight">← Express API</span><br>
+    │&nbsp;&nbsp; ├── server.js<br>
+    │&nbsp;&nbsp; └── package.json<br>
+    └── frontend/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="highlight">← React app</span><br>
+    &nbsp;&nbsp;&nbsp; ├── src/<br>
+    &nbsp;&nbsp;&nbsp; │&nbsp;&nbsp; ├── pages/<br>
+    &nbsp;&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; └── LoanExperience.jsx &nbsp;<span class="highlight">← your main file</span><br>
+    &nbsp;&nbsp;&nbsp; │&nbsp;&nbsp; ├── services/<br>
+    &nbsp;&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; └── api.js<br>
+    &nbsp;&nbsp;&nbsp; │&nbsp;&nbsp; └── components/<br>
+    &nbsp;&nbsp;&nbsp; │&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; └── Layout.jsx<br>
+    &nbsp;&nbsp;&nbsp; └── package.json
+  </div>
+
+  <hr class="divider">
+
+  <div class="section-title">Setup Steps</div>
+
+  <div class="step">
+    <span class="step-number">1</span>
+    <span class="step-title">Open two terminal windows</span>
+    <p class="step-desc">You'll need one for the backend and one for the frontend. In VS Code, you can split the terminal with the "+" button.</p>
+  </div>
+
+  <div class="step">
+    <span class="step-number">2</span>
+    <span class="step-title">Install backend dependencies</span>
+    <p class="step-desc">In the first terminal:</p>
+    <div class="cmd">
+      <span class="prompt">$</span> cd starter/backend<br>
+      <span class="prompt">$</span> npm install
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-number">3</span>
+    <span class="step-title">Start the backend</span>
+    <div class="cmd">
+      <span class="prompt">$</span> npm start
+    </div>
+    <div class="success">
+      You should see: "API running on http://localhost:3001"
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-number">4</span>
+    <span class="step-title">Install frontend dependencies</span>
+    <p class="step-desc">In the second terminal:</p>
+    <div class="cmd">
+      <span class="prompt">$</span> cd starter/frontend<br>
+      <span class="prompt">$</span> npm install
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-number">5</span>
+    <span class="step-title">Start the frontend</span>
+    <div class="cmd">
+      <span class="prompt">$</span> npm run dev
+    </div>
+    <div class="success">
+      You should see: "Local: http://localhost:5173" — open this in your browser
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-number">6</span>
+    <span class="step-title">Open the project in your editor</span>
+    <p class="step-desc">Open the <strong>starter/</strong> folder in VS Code. Your main files are:</p>
+    <div class="cmd">
+      <span class="comment">// Frontend — this is where you build your UI</span><br>
+      frontend/src/pages/LoanExperience.jsx<br><br>
+      <span class="comment">// Backend — add your endpoints here</span><br>
+      backend/server.js<br><br>
+      <span class="comment">// API helper — already connected to the backend</span><br>
+      frontend/src/services/api.js
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section-title">You're Ready</div>
+
+  <div class="note">
+    Open <strong>http://localhost:5173</strong> in your browser. You should see a blank page with
+    an "ABK" header. That's your starting point. Everything you build will show up there
+    automatically as you save your files.
+  </div>
+
+  <p style="font-size: 14px; margin-top: 16px; color: #444;">
+    If something isn't working, let us know — the setup shouldn't take more than a couple of minutes.
+  </p>
+
+  <div class="footer">
+    ABK — Al Ahli Bank of Kuwait &nbsp;|&nbsp; Confidential
+  </div>
+
+</body>
+</html>
