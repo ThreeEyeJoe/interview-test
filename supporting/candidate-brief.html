@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ABK Technical Assessment</title>
+  <style>
+    @page {
+      margin: 2cm;
+      size: A4;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Calibri, Arial, sans-serif;
+      color: #1a1a1a;
+      line-height: 1.6;
+      padding: 40px 60px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px solid #0055a5;
+      padding-bottom: 20px;
+      margin-bottom: 40px;
+    }
+
+    .header img {
+      height: 50px;
+    }
+
+    .header-text {
+      text-align: right;
+    }
+
+    .header-text h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #0055a5;
+      letter-spacing: 0.5px;
+    }
+
+    .header-text p {
+      font-size: 12px;
+      color: #666;
+      margin-top: 2px;
+    }
+
+    .section {
+      margin-bottom: 32px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0055a5;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 12px;
+    }
+
+    .section p {
+      font-size: 14.5px;
+      margin-bottom: 10px;
+      color: #2a2a2a;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #e0e0e0;
+      margin: 28px 0;
+    }
+
+    .info-block {
+      background: #f5f8fc;
+      border-left: 4px solid #0055a5;
+      padding: 16px 20px;
+      margin: 16px 0;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .info-block p {
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .info-block code {
+      font-family: 'Consolas', 'Courier New', monospace;
+      background: #e8eef5;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 13px;
+    }
+
+    .endpoint {
+      font-family: 'Consolas', 'Courier New', monospace;
+      background: #f0f0f0;
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin: 10px 0;
+      font-size: 13.5px;
+      color: #333;
+    }
+
+    .endpoint .method {
+      color: #0055a5;
+      font-weight: 700;
+    }
+
+    .endpoint .desc {
+      color: #666;
+      font-style: italic;
+      margin-left: 8px;
+    }
+
+    .files-table {
+      width: 100%;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+
+    .files-table td {
+      padding: 6px 0;
+      vertical-align: top;
+    }
+
+    .files-table td:first-child {
+      color: #666;
+      width: 140px;
+      font-size: 13px;
+    }
+
+    .files-table td:last-child {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 13px;
+      color: #333;
+    }
+
+    .notes {
+      margin-top: 8px;
+    }
+
+    .notes li {
+      font-size: 14px;
+      margin-bottom: 8px;
+      padding-left: 4px;
+      list-style: none;
+      position: relative;
+    }
+
+    .notes li::before {
+      content: "—";
+      color: #0055a5;
+      font-weight: 700;
+      margin-right: 10px;
+    }
+
+    .footer {
+      margin-top: 50px;
+      padding-top: 16px;
+      border-top: 1px solid #e0e0e0;
+      font-size: 11px;
+      color: #999;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <img src="abk-logo.png" alt="ABK Logo">
+    <div class="header-text">
+      <h1>Technical Assessment</h1>
+      <p>Marketing Technology Team</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">The Situation</div>
+    <p>
+      We have a loan products page on our website. Personal loans, car loans, home finance,
+      education loans — they're all listed there. But it's just text, some rates, and an
+      "Apply Now" button. It looks like every other bank's page.
+    </p>
+    <p>
+      Customers land on it and they don't know which product fits their situation. They don't
+      understand the difference between a 5.5% rate and a 7% rate in real terms. They don't
+      know if they should go for 2 years or 5. So they either call us, visit a branch, or
+      just leave.
+    </p>
+    <p>
+      We want you to turn this page into something that actually helps people. How you do
+      that is up to you.
+    </p>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-title">What We Need From You</div>
+    <p>
+      First we'll talk through your approach. Then you'll build a working prototype —
+      frontend and backend.
+    </p>
+
+    <div class="info-block">
+      <p><strong>Frontend:</strong> React + Tailwind — ready to go</p>
+      <p><strong>Backend:</strong> Express — ready to go</p>
+    </div>
+
+    <p>The backend has two endpoints with data you can use:</p>
+
+    <div class="endpoint">
+      <span class="method">GET</span> /api/products
+      <span class="desc">— the bank's loan products, rates, limits, terms</span>
+    </div>
+
+    <div class="endpoint">
+      <span class="method">GET</span> /api/customer
+      <span class="desc">— a sample customer profile, salary, obligations</span>
+    </div>
+
+    <p>
+      You can use this data however you want. You can add new endpoints, change existing
+      ones, or build things entirely on the frontend. Your call.
+    </p>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-title">Your Starting Files</div>
+    <table class="files-table">
+      <tr>
+        <td>Frontend page</td>
+        <td>src/pages/LoanExperience.jsx</td>
+      </tr>
+      <tr>
+        <td>Backend</td>
+        <td>server.js</td>
+      </tr>
+      <tr>
+        <td>API helper</td>
+        <td>src/services/api.js</td>
+      </tr>
+    </table>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-title">A Few Things</div>
+    <ul class="notes">
+      <li>There's no right answer. We want to see how you think about the problem.</li>
+      <li>It should look like something a real customer would use on their phone.</li>
+      <li>Get it working first, polish second.</li>
+      <li>You can look up anything you need.</li>
+      <li>If you need a financial formula, just ask.</li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    ABK — Al Ahli Bank of Kuwait &nbsp;|&nbsp; Confidential
+  </div>
+
+</body>
+</html>
